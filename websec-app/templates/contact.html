@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block content %}
+<h1>Contact / Feedback</h1>
+{% if ok %}<p class="ok">Thanks, your feedback was saved.</p>{% endif %}
+{% if error %}<p class="error">{{ error }}</p>{% endif %}
+<form method="post" action="/contact">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<label>Subject<input name="subject" required maxlength="100"></label>
+<label>Message<textarea name="message" required maxlength="1000" rows="5"></textarea></label>
+<button class="primary">Send</button></form>{% endblock %}

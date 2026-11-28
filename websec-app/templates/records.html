@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block content %}
+<h1>Submitted records</h1>
+{% for r in rows %}<p><strong>{{ r[0] }}</strong> by {{ r[2] or 'anonymous' }} <small>{{ r[3] }}</small><br>{{ r[1] }}</p>{% else %}<p>No records yet.</p>{% endfor %}
+{% endblock %}

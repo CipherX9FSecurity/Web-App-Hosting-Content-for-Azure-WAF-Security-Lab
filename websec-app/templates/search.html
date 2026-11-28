@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block content %}
+<h1>Search feedback</h1>
+<form method="get" action="/search"><input name="q" value="{{ q }}" maxlength="100"><button class="primary">Search</button></form>
+{% if error %}<p class="error">{{ error }}</p>{% endif %}
+{% if q and not error %}<p>{{ results|length }} result(s) for "{{ q }}"</p>{% endif %}
+<ul>{% for r in results %}<li>{{ r[0] }} <small>({{ r[1] }})</small></li>{% endfor %}</ul>{% endblock %}
